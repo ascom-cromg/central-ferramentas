@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/cromg-01-simbolo.webp">
+<title>Central de Ferramentas | CRO-MG</title>
+<style>
+@font-face{font-family:Montserrat;src:url(assets/Montserrat-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/Montserrat-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/Montserrat-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/Montserrat-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/Montserrat-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+
+:root{
+  --papel:#F4F3F3; --branco:#FFFFFF; --tinta:#2B2C2B; --mudo:#6B6C6B;
+  --fio:#E4E2E2; --vinho:#9E2B31; --vinho-esc:#58181B; --vinho-claro:#F6E8E9;
+  --raio:12px; --sombra:0 1px 2px rgba(43,20,22,.06),0 8px 24px -12px rgba(88,24,27,.18);
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--papel);color:var(--tinta);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Cabeçalho */
+header{background:var(--branco);border-bottom:1px solid var(--fio)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+header img{height:26px}
+header .sep{width:1px;height:24px;background:var(--fio)}
+header .area{font-size:13px;font-weight:600;color:var(--mudo);letter-spacing:.02em}
+
+/* Abertura enxuta: o conteúdo aparece já na primeira dobra */
+.abertura{padding-top:44px;padding-bottom:28px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vinho)}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:8px 0 10px}
+.abertura p{color:var(--mudo);font-size:16px;max-width:560px}
+
+.controles{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:28px}
+.busca{position:relative;flex:1 1 320px;max-width:440px}
+.busca svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mudo);width:20px;height:20px}
+.busca input{width:100%;height:48px;border:1px solid var(--fio);border-radius:var(--raio);background:var(--branco);padding:0 48px 0 44px;font:500 15px Montserrat,sans-serif;color:var(--tinta);outline:none;transition:border-color .15s,box-shadow .15s}
+.busca input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(158,43,49,.12)}
+.busca kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 12px Montserrat,sans-serif;color:var(--mudo);border:1px solid var(--fio);border-radius:6px;padding:2px 7px;background:var(--papel)}
+.filtros{display:flex;gap:4px;background:var(--branco);border:1px solid var(--fio);border-radius:var(--raio);padding:4px}
+.filtros button{font:600 13px Montserrat,sans-serif;color:var(--mudo);background:none;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;transition:background .15s,color .15s}
+.filtros button:hover{color:var(--tinta)}
+.filtros button[aria-pressed=true]{background:var(--vinho);color:#fff}
+
+/* Grupos */
+.grupo{padding:20px 0 12px}
+.grupo h2{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta);margin-bottom:14px}
+.grupo h2 span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--mudo)}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+
+/* Card: mesma anatomia em todas as ferramentas */
+.card{position:relative;display:flex;flex-direction:column;background:var(--branco);border:1px solid var(--fio);border-radius:var(--raio);padding:22px;min-height:288px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:rgba(158,43,49,.45);box-shadow:var(--sombra);transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid rgba(158,43,49,.35);outline-offset:2px}
+.topo{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.tile{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--vinho-claro);color:var(--vinho);transition:background .2s,color .2s}
+.tile svg.i{width:28px;height:28px}
+.card:hover .tile{background:var(--vinho);color:#fff}
+.ritmo{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo);display:flex;align-items:center;gap:6px;padding-top:4px}
+.ritmo svg{width:14px;height:14px;stroke-width:2}
+.card h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.card .desc{font-size:14px;color:var(--mudo);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+
+.saidas{margin-top:16px;padding-top:16px;border-top:1px solid var(--fio);display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:7px;background:var(--papel);font-size:12px;font-weight:600;color:var(--tinta);white-space:nowrap}
+.chip .r{display:inline-block;border:1.5px solid currentColor;border-radius:2px;opacity:.75}
+.chip svg{width:14px;height:14px;stroke-width:2;opacity:.75}
+
+.acao{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px;font-size:13px;font-weight:700;color:var(--vinho)}
+.acao .seta{display:inline-flex;transition:transform .2s}
+.card:hover .acao .seta{transform:translateX(4px)}
+.acao small{font-size:12px;font-weight:600;color:var(--mudo);display:inline-flex;align-items:center;gap:5px}
+.acao small svg{width:14px;height:14px;stroke-width:2}
+
+.recente{position:absolute;top:-9px;left:18px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--vinho-esc);color:#fff;border-radius:5px;padding:3px 8px}
+
+.vazio{display:none;text-align:center;padding:56px 0;color:var(--mudo)}
+.vazio strong{display:block;color:var(--tinta);font-size:16px;margin-bottom:4px}
+
+footer{margin-top:40px;border-top:1px solid var(--fio);padding:22px 0 40px;font-size:13px;color:var(--mudo)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  .wrap{padding:0 18px}.grade{grid-template-columns:1fr}
+  .card{min-height:0}.filtros{width:100%;overflow-x:auto}.busca{max-width:none}
+  header .area,header .sep{display:none}.busca kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Identidade institucional e hierarquia do diretório */
+:root{--papel:#f6f4f3;--fio:#e7e0de;--mudo:#615655}
+.wrap{max-width:1200px}
+header .wrap{height:64px}
+header img{display:block;width:113px;height:auto}
+.abertura{padding-top:22px;padding-bottom:7px}
+.intro{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:29px clamp(22px,4vw,48px) 31px;border-radius:16px;
+  background:linear-gradient(112deg,#401115,#6e1c24 70%,#8b2930);color:#fff9f7;
+}
+.intro::after{
+  content:"";position:absolute;z-index:-1;inset:16px clamp(16px,3vw,38px) 16px 66%;opacity:.15;
+  background:url(assets/cromg-01-simbolo.webp) right center / contain no-repeat;
+  filter:brightness(0) invert(1);pointer-events:none;
+}
+.intro .kicker{color:#f8c6c9;letter-spacing:.14em;font-size:11px}
+.intro h1{font-size:clamp(28px,4.2vw,51px);letter-spacing:-.049em;margin:8px 0 9px}
+.intro p{color:#f7dedc;font-size:14px;max-width:590px}
+.controles{margin-top:17px}
+.busca{max-width:520px}
+.grupo{padding-top:21px}
+.grupo h2{align-items:center;gap:13px;letter-spacing:0;text-transform:none;font-size:17px}
+.grupo h2::after{content:"";height:1px;flex:1;background:var(--fio)}
+.card{min-height:251px;padding:17px 19px}
+.topo{margin-bottom:11px}
+.ritmo{letter-spacing:0;text-transform:none}
+.saidas{margin-top:12px;padding-top:11px}
+.chip{font-size:11px;height:24px;padding-inline:7px}
+.acao{gap:5px;flex-wrap:wrap;padding-top:12px}
+.acao span:first-child{display:inline-flex;align-items:center;gap:5px}
+footer{margin-top:24px}
+@media(max-width:600px){
+  .intro{padding:22px 19px}
+  .intro h1{max-width:370px}
+  .controles{gap:8px}
+  .busca{max-width:none}
+  .busca input{padding-right:14px}
+  .card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.card:hover,.card:hover .acao .seta{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Biblioteca de ícones: grade 24 px, traço 1,75, pontas arredondadas, mesma massa visual -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Números: barras crescentes sobre linha de base -->
+  <symbol id="ic-numeros" viewBox="0 0 24 24">
+    <path d="M3.5 20.5h17"/>
+    <rect x="5" y="13" width="3.2" height="7.5" rx="1"/>
+    <rect x="10.4" y="9" width="3.2" height="11.5" rx="1"/>
+    <rect x="15.8" y="4.5" width="3.2" height="16" rx="1"/>
+  </symbol>
+  <!-- Comunicados: megafone -->
+  <symbol id="ic-comunicados" viewBox="0 0 24 24">
+    <path d="M4 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l8 4.5V4.5L7 9H5.5A1.5 1.5 0 0 0 4 10.5z"/>
+    <path d="M7 15v3.5a1.5 1.5 0 0 0 1.5 1.5H10"/>
+    <path d="M18.5 9.5a3.5 3.5 0 0 1 0 5"/>
+  </symbol>
+  <!-- Certificados: documento com selo -->
+  <symbol id="ic-certificados" viewBox="0 0 24 24">
+    <path d="M13 20H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
+    <path d="M8 7.5h6M8 11h3.5"/>
+    <circle cx="17" cy="14.5" r="3.2"/>
+    <path d="m15.3 17.3-.8 4.2 2.5-1.3 2.5 1.3-.8-4.2"/>
+  </symbol>
+  <!-- Notas de falecimento: laço de luto -->
+  <symbol id="ic-notas" viewBox="0 0 24 24">
+    <path d="M7.5 8a4.5 4.5 0 0 1 9 0"/>
+    <path d="M16.5 8c0 3.6-3.4 7.4-8.5 13"/>
+    <path d="M7.5 8c0 3.6 3.4 7.4 8.5 13"/>
+  </symbol>
+  <!-- PEP: palestra (quadro de apresentação) -->
+  <symbol id="ic-pep" viewBox="0 0 24 24">
+    <rect x="3" y="3.5" width="18" height="12" rx="1.8"/>
+    <path d="M12 15.5v3M8.5 21l3.5-2.5 3.5 2.5"/>
+    <path d="M7 8h6M7 11h4"/>
+    <path d="m15 9.8 2 1.2 2.2-3.5" />
+  </symbol>
+  <!-- CUIDA: equipe + cuidado -->
+  <symbol id="ic-cuida" viewBox="0 0 24 24">
+    <circle cx="9" cy="8" r="3.2"/>
+    <path d="M3 20a6 6 0 0 1 12 0"/>
+    <path d="M18 17.5 15.6 15a1.6 1.6 0 0 1 2.4-2.2 1.6 1.6 0 0 1 2.4 2.2z"/>
+  </symbol>
+  <!-- utilitários -->
+  <symbol id="ic-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="ic-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ic-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="ic-legenda" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/><path d="M8 10h8M8 13h5"/></symbol>
+  <symbol id="ic-email" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="ic-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="ic-lote" viewBox="0 0 24 24"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="ic-conta" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="ic-externo" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a href="#inicio"><img src="assets/cromg-02-cromg.webp" alt="CRO-MG"></a>
+    <span class="sep"></span>
+    <span class="area">Assessoria de Comunicação</span>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="abertura wrap">
+    <div class="intro">
+    <div class="kicker">Central de ferramentas</div>
+    <h1>O que você vai produzir hoje?</h1>
+    <p>Acesse os geradores de artes, comunicados e certificados da Assessoria de Comunicação.</p>
+    </div>
+
+    <div class="controles">
+      <label class="busca">
+        <svg class="i"><use href="#ic-busca"/></svg>
+        <input id="q" type="search" placeholder="Buscar ferramenta…" aria-label="Buscar ferramenta" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="filtros" role="group" aria-label="Filtrar por tipo">
+        <button aria-pressed="true" data-f="todas">Todas</button>
+        <button aria-pressed="false" data-f="rotina">Rotina</button>
+        <button aria-pressed="false" data-f="evento">Eventos</button>
+        <button aria-pressed="false" data-f="emissao">Emissão</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="ferramentas">
+    <section class="grupo" data-grupo="rotina">
+      <h2>Peças de rotina </h2>
+      <div class="grade" id="g-rotina"></div>
+    </section>
+    <section class="grupo" data-grupo="evento">
+      <h2>Programas e eventos </h2>
+      <div class="grade" id="g-evento"></div>
+    </section>
+    <div class="vazio" id="vazio" role="status"><strong>Nenhuma ferramenta encontrada</strong>Tente “arte”, “aviso”, “palestra” ou “certificado”.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Conselho Regional de Odontologia de Minas Gerais · Assessoria de Comunicação</span>
+  </div>
+</footer>
+
+<script>
+// Formatos reais de saída, lidos em cada ferramenta (01/12/2026)
+const R = {"4:5":[4,5,"Feed"],"9:16":[9,16,"Stories"],"16:9":[16,9,"YouTube / tela"],"1:1":[1,1,"Quadrado"],"Even3":[2.5,1,"Capa Even3"]};
+const T = [
+  {id:"numeros",g:"rotina",tags:[],nome:"CRO-MG em Números",desc:"Atualize os dados dos setores e gere as artes da divulgação mensal.",ritmo:["ic-cal","Mensal"],
+   fmt:["4:5","9:16","16:9"],extra:[],url:"https://ascom-cromg.github.io/cromg-em-numeros/",kw:"dados setores indicadores relatório mensal números balanço"},
+  {id:"comunicados",g:"rotina",tags:[],nome:"Comunicados",desc:"Avisos e horários de atendimento das sedes, com prévia da arte.",ritmo:["ic-relogio","Sob demanda"],
+   fmt:["4:5","9:16"],extra:[],url:"https://cromg-comunicados.luizfelipedsf.chatgpt.site/",kw:"aviso horário atendimento funcionamento sede feriado fechado aberto comunicado oficial"},
+  {id:"notas",g:"rotina",tags:[],nome:"Notas de falecimento",desc:"Homenagem com foto, mensagem editável e modelos institucionais.",ritmo:["ic-relogio","Sob demanda"],
+   fmt:["4:5","9:16","1:1"],extra:[["ic-legenda","Legenda"],["ic-pdf","PDF"]],url:"https://cromg-central-notas.luizfelipedsf.chatgpt.site/",kw:"falecimento óbito luto homenagem nota pesar memória"},
+  {id:"pep",g:"evento",tags:[],nome:"Central PEP",desc:"Artes, legendas e e-mail de cada palestra do Programa de Educação Permanente.",ritmo:["ic-cal","Por palestra"],
+   fmt:["4:5","9:16","16:9","Even3"],extra:[["ic-email","E-mail"]],conta:true,url:"https://central-pep-cromg.luizfelipedsf.chatgpt.site/",kw:"palestra pep educação permanente palestrante even3 youtube transmissão active email"},
+  {id:"cuida",g:"evento",tags:["emissao"],nome:"Central CUIDA",desc:"Artes, mensagens, e-mails e certificados das capacitações para ASB e TSB.",ritmo:["ic-cal","Por encontro"],
+   fmt:["4:5","9:16","16:9","Even3"],extra:[["ic-email","E-mail"],["ic-certificados","Certificado"]],conta:true,url:"https://central-cuida-cromg.luizfelipedsf.chatgpt.site/",kw:"cuida asb tsb auxiliar técnico saúde bucal capacitação encontro certificado"},
+  {id:"certificados",g:"evento",tags:["emissao"],nome:"Certificados",desc:"Preencha os dados, confira a prévia e emita um a um ou em lote.",ritmo:["ic-cal","Por evento"],
+   fmt:[],extra:[["ic-pdf","PDF"],["ic-lote","Individual e lote"]],url:"https://cromg-certificados.luizfelipedsf.chatgpt.site/",kw:"certificado participação emissão lote pdf evento curso"}
+];
+
+let ultimo;
+try { ultimo = localStorage.getItem("cromg-ultimo"); } catch {}
+const ratio = k => { const [w,h]=R[k], m=13, s=m/Math.max(w,h); return `<span class="r" style="width:${(w*s).toFixed(1)}px;height:${(h*s).toFixed(1)}px"></span>`; };
+
+function card(t){
+  const fmt = t.fmt.map(k=>`<span class="chip" title="${R[k][2]}">${ratio(k)}${k}</span>`).join("");
+  const ext = t.extra.map(([ic,l])=>`<span class="chip"><svg class="i"><use href="#${ic}"/></svg>${l}</span>`).join("");
+  return `<a class="card" href="${t.url}" target="_blank" rel="noopener" data-id="${t.id}" data-g="${t.g}" data-tags="${t.tags.join(" ")}"
+      data-busca="${(t.nome+" "+t.desc+" "+t.kw).toLowerCase()}">
+    ${ultimo===t.id?'<span class="recente">Usada por último</span>':''}
+    <div class="topo">
+      <span class="tile"><svg class="i"><use href="#ic-${t.id}"/></svg></span>
+      <span class="ritmo"><svg class="i"><use href="#${t.ritmo[0]}"/></svg>${t.ritmo[1]}</span>
+    </div>
+    <h3>${t.nome}</h3>
+    <p class="desc">${t.desc}</p>
+    <div class="saidas" aria-label="Arquivos gerados">${fmt}${ext}</div>
+    <div class="acao">
+      <span>Abrir ferramenta <span class="seta"><svg class="i" style="width:16px;height:16px"><use href="#ic-seta"/></svg></span></span>
+      ${t.conta?'<small title="Os projetos ficam salvos na sua conta"><svg class="i"><use href="#ic-conta"/></svg>Salva na conta</small>':''}
+    </div>
+  </a>`;
+}
+T.forEach(t=>document.getElementById("g-"+t.g).insertAdjacentHTML("beforeend",card(t)));
+
+document.querySelectorAll(".card").forEach(card => card.addEventListener("click", () => {
+  try { localStorage.setItem("cromg-ultimo", card.dataset.id); } catch {}
+  document.querySelector(".recente")?.remove();
+  card.insertAdjacentHTML("afterbegin", '<span class="recente">Usada por último</span>');
+}));
+
+// Busca por intenção + filtros
+const q=document.getElementById("q"); let filtro="todas";
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function aplicar(){
+  const termo=norm(q.value.trim()); let total=0;
+  document.querySelectorAll(".grupo").forEach(g=>{
+    let n=0;
+    g.querySelectorAll(".card").forEach(c=>{
+      const okF = filtro==="todas" || c.dataset.g===filtro || c.dataset.tags.split(" ").includes(filtro);
+      const okQ = !termo || termo.split(/\s+/).every(p=>norm(c.dataset.busca).includes(p));
+      const ok=okF&&okQ; c.style.display=ok?"":"none"; if(ok)n++;
+    });
+    g.style.display=n?"":"none"; total+=n;
+  });
+  document.getElementById("vazio").style.display=total?"none":"block";
+}
+q.addEventListener("input",aplicar);
+q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const v=[...document.querySelectorAll(".card")].filter(c=>c.style.display!=="none"); if(v.length===1) v[0].click(); }});
+document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filtros button").forEach(x=>x.setAttribute("aria-pressed",x===b)); filtro=b.dataset.f; aplicar();
+}));
+document.addEventListener("keydown",e=>{ if(e.key==="/" && !e.ctrlKey && !e.metaKey && !e.altKey && !document.activeElement.matches("input, textarea, select, [contenteditable]")){ e.preventDefault(); q.focus(); }});
+</script>
+</body>
+</html>
